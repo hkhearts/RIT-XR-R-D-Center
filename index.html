@@ -6,10 +6,9 @@
   <title>RIT XR R&D Center</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Press+Start+2P&display=swap" rel="stylesheet">
-</head>
-
-<style>
-  /* CSS Variables */
+  
+  <style>
+    /* CSS Variables */
     :root {
       --primary: #2e4ead;
       --primary-dark: #e3b462;
@@ -32,14 +31,29 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: #d1d5db; /* Background for ultra-wide monitors */
     }
 
     body {
       line-height: 1.6;
-      background: var(--light);
+      background: #d1d5db;
       color: var(--dark);
-      overflow-x: hidden;
       font-family: "Comic Neue", cursive;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Max Width Wrapper for screens larger than 1920px */
+    .site-wrapper {
+      width: 100%;
+      max-width: 1920px;
+      background: var(--light);
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.15);
+      overflow-x: hidden;
+      min-height: 100vh;
     }
 
     a {
@@ -115,8 +129,10 @@
     .navbar {
       position: fixed;
       top: 0;
-      left: 0;
+      left: 50%;
+      transform: translateX(-50%);
       width: 100%;
+      max-width: 1920px;
       background: var(--white);
       display: flex;
       justify-content: space-between;
@@ -367,52 +383,36 @@
       gap: 30px;
     }
 
-    .project-card {
+    .project-item {
       background: var(--white);
       border-radius: 15px;
-      overflow: hidden;
+      padding: 2rem;
+      margin-bottom: 3rem;
       box-shadow: var(--shadow);
       transition: var(--transition);
     }
 
-    .project-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-    }
-
-    .project-image {
-      height: 200px;
-      overflow: hidden;
-    }
-
-    .project-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: var(--transition);
-    }
-
-    .project-card:hover .project-image img {
-      transform: scale(1.05);
-    }
-
-    .project-content {
-      padding: 1.5rem;
+    .project-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     }
 
     .project-title {
-      font-size: 1.2rem;
-      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
       color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 0.5rem;
     }
 
     .project-details {
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
     }
 
     .project-detail {
       display: flex;
       margin-bottom: 0.5rem;
+      font-size: 1rem;
     }
 
     .project-detail strong {
@@ -423,56 +423,86 @@
     .project-tech {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 1rem;
+      gap: 10px;
+      margin-bottom: 1.5rem;
     }
 
     .tech-tag {
       background: var(--primary);
       color: var(--white);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
     }
 
-    .fan{
-        background: white;
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 1.5rem;
+    }
+
+    .project-gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid #ddd;
+    }
+
+    .project-gallery img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Fan Section */
+    .fan {
+      background: white;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
     .main-title {
-        position: absolute;
-        display: flex;
-        flex-direction: column;
-        font-family: 'Press Start 2P', monospace;
-        justify-content: center;
-        line-height: normal;
-        font-style: normal;
-        color: #3d76d4;
-        font-size: 200px;
-        text-align: center;
-        white-space: nowrap;
-        top: calc(50% - 172px);
-        left: calc(50% + 14px);
-        transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      font-family: 'Press Start 2P', monospace;
+      justify-content: center;
+      line-height: normal;
+      font-style: normal;
+      color: #3d76d4;
+      font-size: 200px;
+      text-align: center;
+      white-space: nowrap;
+      margin-bottom: 2rem;
+      z-index: 1;
     }
 
-    .group-container {
-        position: absolute;
-        left: 0;
-        top: 191px;
+    .fan-image-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      width: 100%;
+      height: auto;
+      position: absolute;
+      bottom: 0;
+      z-index: 1;
     }
 
-    .img-container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    .fan-image-container img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
     }
 
-    /* Timeline Section */
+    /* NEW Timeline Section Layout */
     .timeline-section {
       background: var(--light);
       position: relative;
@@ -494,15 +524,17 @@
       top: 0;
       bottom: 0;
       left: 50%;
-      margin-left: -3px;
+      transform: translateX(-50%);
       border-radius: 3px;
     }
 
     .activity {
-      padding: 20px 40px;
-      position: relative;
-      width: 50%;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      width: 100%;
       margin-bottom: 60px;
+      position: relative;
       opacity: 0;
       transform: translateY(50px);
       transition: opacity 0.6s ease, transform 0.6s ease;
@@ -513,50 +545,42 @@
       transform: translateY(0);
     }
 
-    .activity::after {
-      content: '';
-      position: absolute;
-      width: 25px;
-      height: 25px;
-      background-color: var(--white);
-      border: 4px solid var(--primary);
-      border-radius: 50%;
-      top: 20px;
-      z-index: 1;
+    /* Direction toggles */
+    .activity.left {
+      flex-direction: row;
+    }
+    .activity.right {
+      flex-direction: row-reverse;
     }
 
-    .left {
-      left: 0;
-      padding-right: 60px;
-    }
-
-    .right {
-      left: 50%;
-      padding-left: 60px;
-    }
-
-    .left::after {
-      right: -17px;
-    }
-
-    .right::after {
-      left: -17px;
-    }
-
-    .content {
+    .activity-text, .activity-media {
+      width: 45%;
+      position: relative;
       padding: 25px;
       background-color: var(--white);
       border-radius: 8px;
       box-shadow: var(--shadow);
-      position: relative;
       transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .content:hover {
+    .activity-text:hover, .activity-media:hover {
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     }
 
-    .content h3 {
+    /* Remove background and padding if no media is present */
+    .empty-media {
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .empty-media:hover {
+      box-shadow: none !important;
+    }
+
+    .activity-text h3 {
       font-size: 1.3rem;
       margin-bottom: 15px;
       color: var(--primary);
@@ -573,10 +597,11 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       font-weight: 600;
+      align-self: flex-start;
     }
 
     .activity-details {
-      margin-bottom: 20px;
+      margin-bottom: 0;
     }
 
     .detail-item {
@@ -590,12 +615,25 @@
       min-width: 120px;
     }
 
-    /* Image Gallery Styles */
+    .activity::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background-color: var(--white);
+      border: 4px solid var(--primary);
+      border-radius: 50%;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+
+    /* Image Gallery Styles within Timeline */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 15px;
-      margin-top: 20px;
     }
 
     .gallery img {
@@ -801,49 +839,54 @@
       transform: translateY(-5px);
     }
 
-    /* Responsive Design */
+    /* Responsive Design Adjustments */
     @media (max-width: 1024px) {
       .hero-title {
         font-size: 2.2rem;
       }
-      
       .hero-content {
         flex-direction: column;
         text-align: center;
         gap: 40px;
       }
-      
       .hero-text {
         max-width: 100%;
       }
-      
       .hero-image {
         justify-content: center;
       }
-      
-      .projects-grid {
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      .main-title {
+        font-size: 150px;
       }
     }
 
     @media (max-width: 900px) {
+      /* Mobile Timeline Override */
       .timeline::before {
-        left: 31px;
+        left: 21.5px !important;
+        transform: translateX(-50%) !important;
       }
       
       .activity {
+        flex-direction: column !important;
+        align-items: flex-start;
+        padding-left: 60px;
         width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
       }
       
-      .left, .right {
-        left: 0;
-        padding: 0 0 0 70px;
+      .activity-text, .activity-media {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .empty-media {
+        display: none;
       }
       
-      .left::after, .right::after {
-        left: 18px;
+      .activity::after {
+        left: 21.5px !important;
+        transform: translateX(-50%) !important;
+        top: 40px;
       }
       
       .gallery {
@@ -912,210 +955,10 @@
         min-width: auto;
       }
       
-      .gallery {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .fan {
-      background: white;
-      position: relative;
-      width: 100%;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .main-title {
-      display: flex;
-      flex-direction: column;
-      font-family: 'Press Start 2P', monospace;
-      justify-content: center;
-      line-height: normal;
-      font-style: normal;
-      color: #3d76d4;
-      font-size: 200px;
-      text-align: center;
-      white-space: nowrap;
-      margin-bottom: 2rem;
-      z-index: 1;
-    }
-
-    .fan-image-container {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      width: 100%;
-      height: auto;
-      position: absolute;
-      bottom: 0;
-      z-index: 1;
-    }
-
-    .fan-image-container img {
-      max-width: 100%;
-      height: auto;
-      object-fit: contain;
-    }
-
-    @media (max-width: 1024px) {
-      .main-title {
-        font-size: 150px;
-      }
-    }
-
-    @media (max-width: 768px) {
       .main-title {
         font-size: 100px;
       }
-    }
-
-    @media (max-width: 576px) {
-      .main-title {
-        font-size: 70px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .main-title {
-        font-size: 50px;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .hero {
-        padding: 120px 5% 60px;
-      }
       
-      .hero-title {
-        font-size: 1.5rem;
-      }
-      
-      .hero-description {
-        font-size: 1rem;
-      }
-      
-      .section {
-        padding: 60px 0;
-      }
-      
-      .section-title {
-        font-size: 1.3rem;
-      }
-      
-      .card {
-        padding: 1.5rem;
-      }
-      
-      .content {
-        padding: 20px;
-      }
-      
-      .content h3 {
-        font-size: 1.1rem;
-      }
-      
-      .gallery {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      
-      .gallery img {
-        height: 100px;
-      }
-      
-      .project-detail {
-        flex-direction: column;
-      }
-      
-      .project-detail strong {
-        min-width: auto;
-        margin-bottom: 5px;
-      }
-    }
-
-    .project-item {
-      background: var(--white);
-      border-radius: 15px;
-      padding: 2rem;
-      margin-bottom: 3rem;
-      box-shadow: var(--shadow);
-      transition: var(--transition);
-    }
-
-    .project-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    }
-
-    .project-title {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-      color: var(--primary);
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 0.5rem;
-    }
-
-    .project-details {
-      margin-bottom: 1.5rem;
-    }
-
-    .project-detail {
-      display: flex;
-      margin-bottom: 0.5rem;
-      font-size: 1rem;
-    }
-
-    .project-detail strong {
-      min-width: 120px;
-      color: var(--primary);
-    }
-
-    .project-tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 1.5rem;
-    }
-
-    .tech-tag {
-      background: var(--primary);
-      color: var(--white);
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-    }
-
-    .project-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 15px;
-      margin-top: 1.5rem;
-    }
-
-    .project-gallery img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: var(--transition);
-      border: 1px solid #ddd;
-    }
-
-    .project-gallery img:hover {
-      transform: scale(1.03);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
       .project-item {
         padding: 1.5rem;
       }
@@ -1124,29 +967,42 @@
         font-size: 1.3rem;
       }
       
-      .project-detail {
-        flex-direction: column;
-        gap: 5px;
-      }
-      
-      .project-detail strong {
-        min-width: auto;
-      }
-      
       .project-gallery {
         grid-template-columns: repeat(2, 1fr);
-      }
-      
-      .project-gallery img {
-        height: 150px;
       }
     }
 
     @media (max-width: 576px) {
+      .main-title {
+        font-size: 70px;
+      }
+      .hero {
+        padding: 120px 5% 60px;
+      }
+      .hero-title {
+        font-size: 1.5rem;
+      }
+      .hero-description {
+        font-size: 1rem;
+      }
+      .section {
+        padding: 60px 0;
+      }
+      .section-title {
+        font-size: 1.3rem;
+      }
+      .card {
+        padding: 1.5rem;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery img {
+        height: 100px;
+      }
       .project-gallery {
         grid-template-columns: 1fr;
       }
-      
       .project-gallery img {
         height: auto;
         max-height: 200px;
@@ -1154,33 +1010,14 @@
     }
 
     @media (max-width: 400px) {
+      .main-title {
+        font-size: 50px;
+      }
       .hero-title {
         font-size: 1.3rem;
       }
-      
       .btn {
         padding: 10px 20px;
-      }
-      
-      .activity {
-        padding-left: 50px;
-      }
-      
-      .left, .right {
-        padding-left: 50px;
-      }
-      
-      .left::after, .right::after {
-        left: 8px;
-      }
-      
-      .gallery {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-      
-      .gallery img {
-        height: 90px;
       }
     }
 
@@ -1193,7 +1030,7 @@
         --dark: #000000;
       }
       
-      .card {
+      .card, .activity-text, .activity-media {
         border: 2px solid var(--dark);
       }
     }
@@ -1205,15 +1042,15 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      
       html {
         scroll-behavior: auto;
       }
     }
-</style>
+  </style>
+</head>
 <body>
+<div class="site-wrapper">
 
-  <!-- Navbar -->
   <nav class="navbar">
     <a href="#" class="logo">
       <i class="fas fa-vr-cardboard"></i>
@@ -1233,7 +1070,7 @@
     </div>
   </nav>
   <br> <br>
-  <!-- Hero Section -->
+  
   <section id="home" class="hero">
     <div class="hero-content">
       <div class="hero-text">
@@ -1247,7 +1084,6 @@
     </div>
   </section>
 
-  <!-- Our Fans -->
   <section id="fans" class="fan">
     <div class="main-title">
       <br>
@@ -1255,55 +1091,23 @@
       <p>R&D</p>
       <p>CENTER</p>
     </div>
-
     <div class="fan-image-container">
       <img src="./img/Group 3 As.png" alt="XR Center Illustration" loading="lazy">
     </div>
-
-    <script>
-      // JavaScript for Image Gallery Modal
-      const images = document.querySelectorAll('.gallery img');
-      const modal = document.getElementById('imageModal');
-      const modalImg = document.getElementById('modalImage');
-      const closeBtn = document.querySelector('.close');
-
-      images.forEach(image => {
-        image.addEventListener('click', () => {
-          modal.style.display = 'flex';
-          modalImg.src = image.src;
-          modalImg.alt = image.alt;
-        });
-      });
-
-      closeBtn.addEventListener('click', () => {
-        modal.style.display = 'none';
-      });
-
-      window.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.style.display = 'none';
-        }
-      });
-    </script>
-
   </section>
 
-  <!-- Our Fans -->
-  <section id="fans" class="fan">
+  <section id="fans-2" class="fan">
     <div class="main-title">
       <br>
       <p>XR</p>
       <p>R&D</p>
       <p>CENTER</p>
     </div>
-
     <div class="fan-image-container">
       <img src="./img/Group 6 RD.png" alt="XR Center Illustration" loading="lazy">
     </div>
-
   </section>
 
-  <!-- About Section -->
   <section id="about" class="section about">
     <div class="container">
       <h2 class="section-title">About RIT XR R&D Center</h2>
@@ -1351,7 +1155,6 @@
     </div>
   </section>
 
-  <!-- Equipment Section -->
   <section id="equipment" class="section equipment">
     <div class="container">
       <h2 class="section-title">Our Equipment</h2>
@@ -1381,12 +1184,10 @@
     </div>
   </section>
 
-  <!-- Projects Section -->
   <section id="projects" class="section projects">
     <div class="container">
       <h2 class="section-title">Our Projects</h2>
       
-      <!-- Project 1 -->
       <div class="project-item">
         <h3 class="project-title">Car Sim</h3>
         <div class="project-details">
@@ -1413,7 +1214,6 @@
         </div>
       </div>
       
-      <!-- Project 2 -->
       <div class="project-item">
         <h3 class="project-title">AR Applications (60 Scenes)</h3>
         <div class="project-details">
@@ -1450,27 +1250,6 @@
         </div>
       </div>
 
-      <!-- Project 3
-      <div class="project-item">
-        <h3 class="project-title">Indoor Navigation</h3>
-        <div class="project-details">
-          <div class="project-detail"><strong>Contributor:</strong> AR Team</div>
-          <div class="project-detail"><strong>Period:</strong> Feb 2025 - Apr 2025</div>
-          <div class="project-detail"><strong>Outcome:</strong> Educational AR content for kindergarten books</div>
-        </div>
-        <div class="project-tech">
-          <span class="tech-tag">Unity</span>
-          <span class="tech-tag">Vuforia</span>
-          <span class="tech-tag">Android</span>
-        </div>
-        <div class="project-gallery">
-          <img src="./pics/projects/ar-apps-1.jpg" alt="AR Applications Project 1" loading="lazy" onclick="openModal(this)">
-          <img src="./pics/projects/ar-apps-2.jpg" alt="AR Applications Project 2" loading="lazy" onclick="openModal(this)">
-          <img src="./pics/projects/ar-apps-3.jpg" alt="AR Applications Project 3" loading="lazy" onclick="openModal(this)">
-        </div>
-      </div> -->
-
-      <!-- Project 4 -->
       <div class="project-item">
         <h3 class="project-title">Blender Projects</h3>
         <div class="project-details">
@@ -1482,35 +1261,34 @@
           <span class="tech-tag">Blender</span>
         </div>
         <div class="project-gallery">
-          <img src="./Blender Photos/IMG-20250226-WA0001.jpg" alt="AR Applications Project 1" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0002.jpg" alt="AR Applications Project 2" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0003.jpg" alt="AR Applications Project 3" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0004.jpg" alt="AR Applications Project 4" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0005.jpg" alt="AR Applications Project 5" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0006.jpg" alt="AR Applications Project 6" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0007.jpg" alt="AR Applications Project 8" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0008.jpg" alt="AR Applications Project 9" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0009.jpg" alt="AR Applications Project 10" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0010.jpg" alt="AR Applications Project 11" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0011.jpg" alt="AR Applications Project 12" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0012.jpg" alt="AR Applications Project 13" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0013.jpg" alt="AR Applications Project 14" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0014.jpg" alt="AR Applications Project 15" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0015.jpg" alt="AR Applications Project 16" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0016.jpg" alt="AR Applications Project 17" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0017.jpg" alt="AR Applications Project 18" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0018.jpg" alt="AR Applications Project 19" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0019.jpg" alt="AR Applications Project 20" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0020.jpg" alt="AR Applications Project 21" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0021.jpg" alt="AR Applications Project 22" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0022.jpg" alt="AR Applications Project 23" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0023.jpg" alt="AR Applications Project 24" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/IMG-20250903-WA0024.jpg" alt="AR Applications Project 25" loading="lazy" onclick="openModal(this)">
-          <img src="./Blender Photos/image 17.png" alt="AR Applications Project 26" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250226-WA0001.jpg" alt="Blender Project 1" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0002.jpg" alt="Blender Project 2" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0003.jpg" alt="Blender Project 3" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0004.jpg" alt="Blender Project 4" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0005.jpg" alt="Blender Project 5" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0006.jpg" alt="Blender Project 6" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0007.jpg" alt="Blender Project 8" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0008.jpg" alt="Blender Project 9" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0009.jpg" alt="Blender Project 10" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0010.jpg" alt="Blender Project 11" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0011.jpg" alt="Blender Project 12" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0012.jpg" alt="Blender Project 13" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0013.jpg" alt="Blender Project 14" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0014.jpg" alt="Blender Project 15" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0015.jpg" alt="Blender Project 16" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0016.jpg" alt="Blender Project 17" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0017.jpg" alt="Blender Project 18" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0018.jpg" alt="Blender Project 19" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0019.jpg" alt="Blender Project 20" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0020.jpg" alt="Blender Project 21" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0021.jpg" alt="Blender Project 22" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0022.jpg" alt="Blender Project 23" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0023.jpg" alt="Blender Project 24" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/IMG-20250903-WA0024.jpg" alt="Blender Project 25" loading="lazy" onclick="openModal(this)">
+          <img src="./Blender Photos/image 17.png" alt="Blender Project 26" loading="lazy" onclick="openModal(this)">
         </div>
       </div>
 
-      <!-- Project 5 -->
       <div class="project-item">
         <h3 class="project-title">Muscle AR</h3>
         <div class="project-details">
@@ -1528,11 +1306,10 @@
           <img src="./Muscele AR/1.png" alt="Muscle Ar Project 2" loading="lazy" onclick="openModal(this)">
           <img src="./Muscele AR/2.png" alt="Muscle Ar Project 3" loading="lazy" onclick="openModal(this)">
           <img src="./Muscele AR/4.png" alt="Muscle Ar Project 5" loading="lazy" onclick="openModal(this)">
-          <img src="./Muscele AR/5.png" alt="Muscle Ar Project 6" loading="lazy" onclick="openModal(this)"
+          <img src="./Muscele AR/5.png" alt="Muscle Ar Project 6" loading="lazy" onclick="openModal(this)">
         </div>
       </div>
 
-      <!-- Project 6 -->
       <div class="project-item">
         <h3 class="project-title">Markerless AR</h3>
         <div class="project-details">
@@ -1553,11 +1330,9 @@
           <img src="./Plane Track/3.png" alt="PlaneTracking 3" loading="lazy" onclick="openModal(this)">
           <img src="./Plane Track/4.png" alt="PlaneTracking 4" loading="lazy" onclick="openModal(this)">
           <img src="./Plane Track/5.png" alt="PlaneTracking 5" loading="lazy" onclick="openModal(this)">
-          
         </div>
       </div>
 
-      <!-- Project 7 -->
       <div class="project-item">
         <h3 class="project-title">Sketchup Models</h3>
         <div class="project-details">
@@ -1579,20 +1354,16 @@
           <img src="./skp/GridArt_20250206_210153851 - LALITH KRISHNA V M.jpg" alt="Skp 1" loading="lazy" onclick="openModal(this)">   
         </div>
       </div>
-      
-      
-      
     </div>
   </section>
 
-  <!-- Timeline Section -->
   <section id="timeline" class="section timeline-section">
     <div class="container">
       <h2 class="section-title">Lab Timeline</h2>
       <div class="timeline">
-        <!-- Activity 1 -->
+        
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>Marker Magic: Building AR Experiences</h3>
             <span class="activity-type">Workshop</span>
             <div class="activity-details">
@@ -1601,6 +1372,8 @@
               <div class="detail-item"><strong>Date:</strong> 02.01.2025 - 03.01.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> Trained 65 students on building marker-based AR Android application</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/1/20250102_161705.jpg" alt="AR Workshop" onclick="openModal(this)" loading="lazy">
               <img src="./pics/1/IMG-20250102-WA0002.jpg" alt="Students learning AR" onclick="openModal(this)" loading="lazy">
@@ -1609,9 +1382,8 @@
           </div>
         </div>
         
-        <!-- Activity 2 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>VR Application Development</h3>
             <span class="activity-type">Faculty Training Programme</span>
             <div class="activity-details">
@@ -1620,6 +1392,8 @@
               <div class="detail-item"><strong>Date:</strong> 06.01.2025 - 11.01.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> Two faculty members gained experience on building VR application using Meta Quest 2 and Unity 3D</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/2/20250107_112047.jpg" alt="VR Training" onclick="openModal(this)" loading="lazy">
               <img src="./pics/2/IMG-20250120-WA0000.jpg" alt="Meta Quest 2" onclick="openModal(this)" loading="lazy">
@@ -1628,9 +1402,8 @@
           </div>
         </div>
         
-        <!-- Activity 3 -->
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>Augmented Reality in Action: Learn, Build, Innovate</h3>
             <span class="activity-type">Value Added Course</span>
             <div class="activity-details">
@@ -1639,6 +1412,8 @@
               <div class="detail-item"><strong>Date:</strong> 20.01.2025 - 01.02.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> Trained 106 students in developing marker-based AR applications for Android. This was followed by a hackathon where students developed around 60 AR applications centered on kindergarten book content.</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/3/20250201_113232.jpg" alt="AR Course" onclick="openModal(this)" loading="lazy">
               <img src="./pics/3/IMG-20250124-WA0001.jpg" alt="Students working" onclick="openModal(this)" loading="lazy">
@@ -1648,9 +1423,8 @@
           </div>
         </div>
         
-        <!-- Activity 4 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>National Science Day 2025</h3>
             <span class="activity-type">Project Presentation</span>
             <div class="activity-details">
@@ -1660,6 +1434,8 @@
               <div class="detail-item"><strong>Date:</strong> 28.02.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> End user Android application</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/4/20250228_153434.jpg" alt="Science Day" onclick="openModal(this)" loading="lazy">
               <img src="./pics/4/20250228_153551.jpg" alt="Project Presentation" onclick="openModal(this)" loading="lazy">
@@ -1667,16 +1443,17 @@
           </div>
         </div>
         
-        <!-- Activity 5 -->
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>AR Markers in Action: From Basics to Products</h3>
             <span class="activity-type">Workshop</span>
             <div class="activity-details">
               <div class="detail-item"><strong>Target Audience:</strong> All degree pursuing students</div>
               <div class="detail-item"><strong>Members involved:</strong> Rajarajeswari P, AP/CSE, Hari Krishnan C, Ram Kumar N, Darshan Sivakumar, RIT CSE 23 - 27</div>
-              <div class="detail-item"><strong>Date:</strong>01.03.2025</div>
+              <div class="detail-item"><strong>Date:</strong> 01.03.2025</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/5/IMG-20250301-WA0023.jpg" alt="AR Workshop" onclick="openModal(this)" loading="lazy">
               <img src="./pics/5/IMG-20250301-WA0035.jpg" alt="Workshop Participants" onclick="openModal(this)" loading="lazy">
@@ -1684,9 +1461,8 @@
           </div>
         </div>
         
-        <!-- Activity 6 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>AR Applications - Paper Presentation</h3>
             <span class="activity-type">Paper Presentation</span>
             <div class="activity-details">
@@ -1695,15 +1471,16 @@
               <div class="detail-item"><strong>Date:</strong> 06.03.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> First Prize with Cash Reward of Rs. 1000/-</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/6/IMG-20250306-WA0001.jpg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
             </div>
           </div>
         </div>
         
-        <!-- Activity 7 -->
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>Augment Your Imagination: Build Your AR World</h3>
             <span class="activity-type">Workshop</span>
             <div class="activity-details">
@@ -1712,6 +1489,8 @@
               <div class="detail-item"><strong>Date:</strong> 28.04.2025 - 29.04.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> Trained 45 school students on building marker-based AR Android application</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/7/WhatsApp Image 2025-04-28 at 3.34.09 PM.jpeg" alt="School Workshop" onclick="openModal(this)" loading="lazy">
               <img src="./pics/7/WhatsApp Image 2025-04-29 at 11.26.09 AM (1).jpeg" alt="Students Learning" onclick="openModal(this)" loading="lazy">
@@ -1720,9 +1499,8 @@
           </div>
         </div>
         
-        <!-- Activity 8 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>Getting Started with Animation: Concepts and Tools</h3>
             <span class="activity-type">Guest Lecture</span>
             <div class="activity-details">
@@ -1732,6 +1510,8 @@
               <div class="detail-item"><strong>Date:</strong> 07.05.2025 - 09.05.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> Twenty-six students got exposure to animations for VR development using Flash.</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/8/Screenshot (197).png" alt="Guest Lecture" onclick="openModal(this)" loading="lazy">
               <img src="./pics/8/Screenshot (198).png" alt="Animation Workshop" onclick="openModal(this)" loading="lazy">
@@ -1740,9 +1520,8 @@
           </div>
         </div>
         
-        <!-- Activity 9 -->
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>WebXR Internship Program</h3>
             <span class="activity-type">Internship</span>
             <div class="activity-details">
@@ -1751,11 +1530,11 @@
               <div class="detail-item"><strong>Date:</strong> May - July 2025</div>
             </div>
           </div>
+          <div class="activity-media empty-media"></div>
         </div>
         
-        <!-- Activity 10 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>VR Application Development</h3>
             <span class="activity-type">Training Programme</span>
             <div class="activity-details">
@@ -1764,15 +1543,16 @@
               <div class="detail-item"><strong>Date:</strong> 23.06.2025 - 28.06.2025</div>
               <div class="detail-item"><strong>Outcome:</strong> Thirty students were given training on VR application development using Unity 3D and Meta Quest 2</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/10/IMG-20250708-WA0007.jpg" alt="Internship" onclick="openModal(this)" loading="lazy">
             </div>
           </div>
         </div>
         
-        <!-- Activity 11 -->
-         <div class="activity left">
-          <div class="content">
+        <div class="activity left">
+          <div class="activity-text content">
             <h3>The Immersive Shift: Future of XR Devices, Platforms, and Metaverse Integration</h3>
             <span class="activity-type">Training Programme</span>
             <div class="activity-details">
@@ -1784,16 +1564,12 @@
               <div class="detail-item"><strong>Member Involved:</strong>Dr. Venkatesh R, ASP/CSE, Ms. Sakthipriya G, AP/CSE, Mrs. Devisri P, AP/CSE, Rajarajeswari P, AP/CSE</div>
               <div class="detail-item"><strong>Outcome:</strong> Learned about XR devices' architecture, platforms, and Metaverse Integration of XR applications </div>
             </div>
-            <!-- <div class="gallery">
-              <img src="./pics/12/IMG-20250904-WA0010.jpg" alt="Invited Talk" onclick="openModal(this)" loading="lazy">
-              <img src="./pics/12/IMG-20250904-WA0011.jpg" alt="Invited Talk" onclick="openModal(this)" loading="lazy">
-            </div> -->
           </div>
+          <div class="activity-media empty-media"></div>
         </div>
         
-        <!-- Activity 12 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>VR Internship </h3>
             <span class="activity-type">Internship</span>
             <div class="activity-details">
@@ -1801,6 +1577,8 @@
               <div class="detail-item"><strong>Date:</strong> 25.06.2025 - 25.07.2025</div>
               <div class="detail-item"><strong>Members involved:</strong> Hari Krishnan C, Anu Subiksha BG, Deepalakshmi M, RIT CSE 23 - 27</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/11/photo_1_2025-07-09_00-41-21.jpg" alt="Internship" onclick="openModal(this)" loading="lazy">
               <img src="./pics/11/photo_2_2025-07-09_00-41-21.jpg" alt="Internship" onclick="openModal(this)" loading="lazy">
@@ -1809,10 +1587,8 @@
           </div>
         </div>
 
-
-        <!-- Activity 13 -->
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>CCS333 Augmented Reality/Virtual Reality </h3>
             <span class="activity-type">Professional Elective Course (AY 24-25 Even) - BE CSE </span>
             <div class="activity-details">
@@ -1822,15 +1598,16 @@
               <div class="detail-item"><strong>Target Audience:</strong>IV Semester Students (#20)</div>
               <div class="detail-item"><strong>Outcome:</strong> 100 % Pass Percentage</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
-              <img src="./pics/15/CCS333 - Augmented Reality_Virtual Reality Result Analysis .png" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
+              <img src="./pics/15/CCS333 - Augmented Reality_Virtual Reality Result Analysis .png" alt="Result Analysis" onclick="openModal(this)" loading="lazy">
             </div>
           </div>
         </div>
 
-        <!-- Activity 14 -->
         <div class="activity right">
-          <div class="content">
+          <div class="activity-text content">
             <h3>Invited Talk on "XR Technology in Mechanical Engineering</h3>
             <span class="activity-type">Resource Person at FDP</span>
             <div class="activity-details">
@@ -1840,6 +1617,8 @@
               <div class="detail-item"><strong>Member Involved:</strong> Rajarajeswari P, AP/CSE</div>
               <div class="detail-item"><strong>Outcome:</strong> Delivered an expert talk on the applications of XR Technology in Mechanical Engineering during the FDP on Recent Advancements in Mechanical Engineering</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/12/IMG-20250904-WA0010.jpg" alt="Invited Talk" onclick="openModal(this)" loading="lazy">
               <img src="./pics/12/IMG-20250904-WA0011.jpg" alt="Invited Talk" onclick="openModal(this)" loading="lazy">
@@ -1847,9 +1626,8 @@
           </div>
         </div>
 
-        <!-- Activity 15 -->
         <div class="activity left">
-          <div class="content">
+          <div class="activity-text content">
             <h3>Pictoverse: Transforming 2D Images into Interactive 3D Models Using AR-VR</h3>
             <span class="activity-type">Paper Presentation</span>
             <div class="activity-details">
@@ -1859,6 +1637,8 @@
               <div class="detail-item"><strong>Members involved:</strong> Adhisa Bala Rakshana M, Atchaya C M, Rithiga A (RIT CSE 24-28)</div>
               <div class="detail-item"><strong>Outcome:</strong> Secured "First Prize" with a cash reward of Rs. 3000/- for presenting the paper on AR-VR based model transformation</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
               <img src="./pics/13/IMG-20250926-WA0004.jpg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
               <img src="./pics/13/IMG-20250926-WA0005.jpg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
@@ -1866,10 +1646,9 @@
           </div>
         </div>
 
-        <!-- Activity 16 -->
         <div class="activity right">
-          <div class="content">
-            <h3>Getting started with XR Development with Unity 3D(A Students' Initiative)</h3>
+          <div class="activity-text content">
+            <h3>Getting started with XR Development with Unity 3D (A Students' Initiative)</h3>
             <span class="activity-type">Workshop</span>
             <div class="activity-details">
               <div class="detail-item"><strong>Location:</strong> Ramco Institute of Technology, Rajapalayam</div>
@@ -1877,18 +1656,18 @@
               <div class="detail-item"><strong>Members involved:</strong> Hari Krishnan C, Sri Pon Mathu Swasthik P, Darshan Sivakumar, RIT CSE 23-27 and Kishore Kumar K, RIT CSE 24-28</div>
               <div class="detail-item"><strong>Outcome:</strong> Trained 33 school students on building marker-based AR Android application </div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
-              <img src="./pics/14/WhatsApp Image 2025-10-20 at 12.35.16 PM.jpeg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
-              <img src="./pics/14/bd80cb2d-8270-4957-b5e4-cb7b56a582ca.jpg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
-              <img src="./pics/14/WhatsApp Image 2025-10-20 at 12.35.16 PM (1).jpeg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
-              
+              <img src="./pics/14/WhatsApp Image 2025-10-20 at 12.35.16 PM.jpeg" alt="Workshop Image 1" onclick="openModal(this)" loading="lazy">
+              <img src="./pics/14/bd80cb2d-8270-4957-b5e4-cb7b56a582ca.jpg" alt="Workshop Image 2" onclick="openModal(this)" loading="lazy">
+              <img src="./pics/14/WhatsApp Image 2025-10-20 at 12.35.16 PM (1).jpeg" alt="Workshop Image 3" onclick="openModal(this)" loading="lazy">
             </div>
           </div>
         </div>
 
-         <!-- Activity 17 -->
-        <div class="activity left">
-          <div class="content">
+         <div class="activity left">
+          <div class="activity-text content">
             <h3>Introduction to AR/VR</h3>
             <span class="activity-type">Industry Engagement Meeting</span>
             <div class="activity-details">
@@ -1898,17 +1677,17 @@
               <div class="detail-item"><strong>Members involved:</strong> Rajarajeswari P, AP/CSE, Vivek V, AP/CSE, Hari Krishnan C, RIT CSE 23 - 27</div>
               <div class="detail-item"><strong>Outcome:</strong> The meeting enhanced industry awareness of the RIT XR R&D Center and led to the identification of potential collaboration opportunities and future engagement plans.</div>
             </div>
+          </div>
+          <div class="activity-media content">
             <div class="gallery">
-              <img src="./pics/17/Screenshot 2025-12-19 123146.png" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
-              <img src="./pics/17/Screenshot 2025-12-19 123222.png" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
+              <img src="./pics/17/Screenshot 2025-12-19 123146.png" alt="Engagement Meeting" onclick="openModal(this)" loading="lazy">
+              <img src="./pics/17/Screenshot 2025-12-19 123222.png" alt="Engagement Meeting" onclick="openModal(this)" loading="lazy">
             </div>
           </div>
         </div>
 
-
-       <!-- Activity 18 -->
-      <div class="activity right">
-        <div class="content">
+       <div class="activity right">
+        <div class="activity-text content">
           <h3>
             Marker & Markerless AR Application (Origami AR & Temple AR) and
             Basketball game Non-Clinical Stress Reduction Tool in VR
@@ -1938,20 +1717,18 @@
               First Prize with Cash Reward of ₹1000/-
             </div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
             <img src="./pics/18/1.jpg" alt="Trident 2k26 Project Expo" onclick="openModal(this)" loading="lazy">
             <img src="./pics/18/2.jpeg" alt="Paper Presentation" onclick="openModal(this)" loading="lazy">
             <img src="./pics/18/4.jpeg" alt="Award Ceremony" onclick="openModal(this)" loading="lazy">
-
           </div>
         </div>
       </div>
 
-
-      <!-- Activity 19 -->
       <div class="activity left">
-        <div class="content">
+        <div class="activity-text content">
           <h3>Data Visualization using Extended Reality</h3>
           <span class="activity-type">Project Expo</span>
 
@@ -1961,16 +1738,16 @@
             <div class="detail-item"><strong>Team Members:</strong> Anukeerthana M, Janani Sri NS, Panimalar M, RIT CSE 23 - 27</div>
             <div class="detail-item"><strong>Achievement:</strong> Participation</div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
             <img src="./pics/19/WhatsApp Image 2026-03-07 at 2.09.54 PM.jpeg" alt="Activity 19 Image 1" onclick="openModal(this)" loading="lazy">
           </div>
         </div>
       </div>
 
-      <!-- Activity 20 -->
       <div class="activity right">
-        <div class="content">
+        <div class="activity-text content">
           <h3>Immersive Web Futures</h3>
           <span class="activity-type">National Level Workshop and Hackathon</span>
 
@@ -1980,7 +1757,8 @@
             <div class="detail-item"><strong>Date:</strong> 19.02.2026 - 21.02.2026</div>
             <div class="detail-item"><strong>Outcome:</strong> Trained 48 students across India on WebXR for two days followed by a hackathon on the last day.</div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
             <img src="./pics/20/WhatsApp Image 2026-02-20 at 12.55.03 PM (1).jpeg" alt="Activity 20 Image 1" onclick="openModal(this)" loading="lazy">
             <img src="./pics/20/WhatsApp Image 2026-02-20 at 12.55.38 PM.jpeg" alt="Activity 20 Image 2" onclick="openModal(this)" loading="lazy">
@@ -1988,9 +1766,8 @@
         </div>
       </div>
 
-      <!-- Activity 21 -->
       <div class="activity left">
-        <div class="content">
+        <div class="activity-text content">
           <h3>National Science Day 2026</h3>
           <span class="activity-type">Project Presentation</span>
 
@@ -2003,14 +1780,13 @@
             <div class="detail-item">• OpenWorld – Sri Pon Mathu Swasthik P, Harish Kumar I, Siva K</div>
             <div class="detail-item">• Data Visualization using Extended Reality – Anukeerthana M, Janani Sri NS, Panimalar M</div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
-            <!-- Images -->
             <img src="./pics/21/WhatsApp Image 2026-03-05 at 9.40.22 PM.jpeg" onclick="openModal(this)" loading="lazy">
             <img src="./pics/21/WhatsApp Image 2026-03-05 at 9.40.23 PM.jpeg" onclick="openModal(this)" loading="lazy">
             <img src="./pics/21/WhatsApp Image 2026-03-07 at 2.20.55 PM.jpeg" onclick="openModal(this)" loading="lazy">
 
-            <!-- Video -->
             <video controls onclick="openModal(this)">
               <source src="./pics/21/WhatsApp Video 2026-03-07 at 2.21.03 PM.mp4" type="video/mp4">
               Your browser does not support the video tag.
@@ -2019,9 +1795,8 @@
         </div>
       </div>
 
-      <!-- Activity 22 -->
       <div class="activity right">
-        <div class="content">
+        <div class="activity-text content">
           <h3>Ecrio India Pvt Ltd Team Visit to RIT XR R&D Center</h3>
           <span class="activity-type">Industry Engagement Meeting</span>
 
@@ -2029,7 +1804,8 @@
             <div class="detail-item"><strong>Date:</strong> 10.03.2026</div>
             <div class="detail-item"><strong>Outcome:</strong> XR and Game Applications projects were showcased to the visiting team by the members.</div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
             <img src="./pics/22/IMG-20260408-WA0013.jpg" alt="Activity 22 Image 1" onclick="openModal(this)" loading="lazy">
             <img src="./pics/22/IMG-20260408-WA0015.jpg" alt="Activity 22 Image 2" onclick="openModal(this)" loading="lazy">
@@ -2037,9 +1813,8 @@
         </div>
       </div>
 
-      <!-- Activity 23 -->
       <div class="activity left">
-        <div class="content">
+        <div class="activity-text content">
           <h3>Paper Presentation - Zantrum 2026</h3>
           <span class="activity-type">Types of AR</span>
 
@@ -2049,18 +1824,18 @@
             <div class="detail-item"><strong>Team Members:</strong> Sri Pon Mathu Swasthik P, Siva K, RIT CSE 23-27</div>
             <div class="detail-item"><strong>Achievement:</strong> First Prize with Cash Reward of ₹2000/-</div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
             <img src="./pics/23/WhatsApp Image 2026-03-13 at 12.49.38 PM (1).jpeg" alt="Activity 23 Image 1" onclick="openModal(this)" loading="lazy">
             <img src="./pics/23/WhatsApp Image 2026-03-13 at 12.49.38 PM.jpeg" alt="Activity 23 Image 2" onclick="openModal(this)" loading="lazy">
-            <img src="./pics/23/WhatsApp Image 2026-03-13 at 4.24.48 PM.jpeg" alt="Activity 23 Image 2" onclick="openModal(this)" loading="lazy">
+            <img src="./pics/23/WhatsApp Image 2026-03-13 at 4.24.48 PM.jpeg" alt="Activity 23 Image 3" onclick="openModal(this)" loading="lazy">
           </div>
         </div>
       </div>
 
-      <!-- Activity 24 -->
       <div class="activity right">
-        <div class="content">
+        <div class="activity-text content">
           <h3>AR VR Hacks Hackathon</h3>
           <span class="activity-type">Hackathon</span>
 
@@ -2071,19 +1846,17 @@
             <div class="detail-item"><strong>Team Members:</strong> Anusubiksha BG, RIT CSE 23-27, Deekshitha S, RIT CSE 24-28</div>
             <div class="detail-item"><strong>Achievement:</strong> Third Prize</div>
           </div>
-
+        </div>
+        <div class="activity-media content">
           <div class="gallery">
             <img src="./pics/24/WhatsApp Image 2026-04-09 at 4.06.19 PM.jpeg" alt="Activity 24 Image 1" onclick="openModal(this)" loading="lazy">
           </div>
         </div>
       </div>
 
-
-      </div>
-    </div>
+      </div> </div>
   </section>
 
-  <!-- Contact Section -->
   <section id="contact" class="section contact">
     <div class="container">
       <h2 class="section-title">Contact Us</h2>
@@ -2105,7 +1878,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
@@ -2124,12 +1896,10 @@
     </div>
   </footer>
 
-  <!-- Back to Top Button -->
   <div class="back-to-top">
     <i class="fas fa-arrow-up"></i>
   </div>
 
-  <!-- Image Modal -->
   <div id="imageModal" class="modal">
     <span class="close" onclick="closeModal()">&times;</span>
     <div class="modal-content">
@@ -2137,8 +1907,7 @@
     </div>
   </div>
 
-  <!-- JavaScript -->
-  <script>
+</div> <script>
     // Navbar functionality
     const navbar = document.querySelector('.navbar');
     const hamburger = document.querySelector('.hamburger');
@@ -2186,12 +1955,20 @@
     });
     
     // Modal functionality for images
-    function openModal(img) {
+    function openModal(element) {
       const modal = document.getElementById('imageModal');
       const modalImg = document.getElementById('modalImage');
       modal.classList.add('show');
-      modalImg.src = img.src;
-      modalImg.alt = img.alt;
+
+      if (element.tagName.toLowerCase() === 'img') {
+        modalImg.src = element.src;
+        modalImg.alt = element.alt;
+      } else if (element.tagName.toLowerCase() === 'video') {
+         // Create a video element inside modal if you want videos to expand too,
+         // but for simplicity, we map out just imgs based on original script
+         modalImg.src = '';
+      }
+      
       document.body.style.overflow = 'hidden';
     }
 
