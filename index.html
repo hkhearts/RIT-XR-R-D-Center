@@ -570,9 +570,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
+      gap: 8px;
+      flex: 1;
       text-align: center;
+      padding: 11px 16px;
+      font-size: 0.95rem;
+    }
+
+    .app-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
     }
 
     /* Fan Section */
@@ -1143,6 +1163,9 @@
       .btn {
         padding: 10px 20px;
       }
+      .app-actions {
+        flex-direction: column;
+      }
     }
 
     /* High contrast mode support */
@@ -1500,10 +1523,16 @@
               <span class="tech-tag">Augmented Reality</span>
               <span class="tech-tag">APK</span>
             </div>
-            <a href="https://drive.google.com/file/d/1yxQTkRDGMDR3v6VdFRjYAuFD1isiR6BY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
-              <i class="fab fa-android"></i>
-              <span>Get Origami AR APK</span>
-            </a>
+            <div class="app-actions">
+              <a href="./apps/origami-ar.html" class="btn btn-outline app-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>View Details</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1yxQTkRDGMDR3v6VdFRjYAuFD1isiR6BY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
+                <i class="fab fa-android"></i>
+                <span>Get APK</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -1520,10 +1549,16 @@
               <span class="tech-tag">Markerless AR</span>
               <span class="tech-tag">APK</span>
             </div>
-            <a href="https://drive.google.com/file/d/1eGmZEcjJ7eW4U__SDuLdSKIss3JLNoBU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
-              <i class="fab fa-android"></i>
-              <span>Get Temple AR APK</span>
-            </a>
+            <div class="app-actions">
+              <a href="./apps/temple-ar.html" class="btn btn-outline app-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>View Details</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1eGmZEcjJ7eW4U__SDuLdSKIss3JLNoBU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
+                <i class="fab fa-android"></i>
+                <span>Get APK</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -1540,10 +1575,16 @@
               <span class="tech-tag">Virtual Reality</span>
               <span class="tech-tag">APK</span>
             </div>
-            <a href="https://drive.google.com/file/d/1p2zUImSQeO7DNtzPhbM50K9pj7BuVlq5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
-              <i class="fas fa-vr-cardboard"></i>
-              <span>Get VR Calm Court APK</span>
-            </a>
+            <div class="app-actions">
+              <a href="./apps/vr-calm-court.html" class="btn btn-outline app-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>View Details</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1p2zUImSQeO7DNtzPhbM50K9pj7BuVlq5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
+                <i class="fas fa-vr-cardboard"></i>
+                <span>Get APK</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

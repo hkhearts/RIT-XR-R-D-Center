@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temple AR — RIT XR R&amp;D Center</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app-detail.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <nav class="navbar">
+    <a href="../index.html" class="logo">
+      <i class="fas fa-vr-cardboard"></i>
+      <span>RIT XR R&amp;D</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html#apps" class="nav-back">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Apps</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="app-hero">
+    <div class="container">
+      <div class="app-hero-grid">
+        <div>
+          <div class="app-breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../index.html#apps">Apps</a>
+            <span>/</span>
+            <span>Temple AR</span>
+          </div>
+          <div><span class="app-pill">AR • Android APK</span></div>
+          <h1 class="app-hero-title">Temple AR</h1>
+          <p class="app-hero-summary">
+            A Marker &amp; Markerless Augmented Reality cultural heritage application developed at RIT XR R&amp;D Center that projects intricate 3D temple architecture onto real-world surfaces for immersive exploration.
+          </p>
+          <div class="app-tags">
+            <span class="tech-tag">Unity</span>
+            <span class="tech-tag">Markerless AR</span>
+            <span class="tech-tag">Android APK</span>
+          </div>
+          <div class="hero-cta-group">
+            <a href="https://drive.google.com/file/d/1eGmZEcjJ7eW4U__SDuLdSKIss3JLNoBU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn">
+              <i class="fab fa-android"></i>
+              <span>Download Temple AR APK</span>
+            </a>
+            <a href="../index.html#apps" class="btn btn-outline">
+              <i class="fas fa-th-large"></i>
+              <span>All Apps</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-preview-card">
+          <img src="../img/apps/temple-ar.jpg" alt="Temple AR Thumbnail" onclick="openModal(this)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="info-card">
+          <h2>About Temple AR</h2>
+          <p>
+            Temple AR enables users to place and examine detailed 3D temple structures directly in their physical environment using Augmented Reality ground-plane and marker tracking.
+          </p>
+          <p>
+            Created to demonstrate cultural and architectural visualization through Extended Reality, Temple AR lets viewers walk around the virtual structure and inspect architectural details from every angle on an Android device.
+          </p>
+          <h2 style="margin-top: 24px;">Key Highlights</h2>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle"></i>Marker &amp; markerless AR ground tracking for instant tabletop or floor placement.</li>
+            <li><i class="fas fa-check-circle"></i>360-degree architectural inspection of 3D temple models in real scale.</li>
+            <li><i class="fas fa-check-circle"></i>First Prize winner (₹1,000/- cash reward) at National Level Hackathon — Trident 2k26, Velammal Institute of Technology, Chennai (06.02.2026).</li>
+            <li><i class="fas fa-check-circle"></i>Built with Unity 3D for portable Android deployment.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>App Details</h2>
+          <div class="spec-row"><strong>App Name</strong><span>Temple AR</span></div>
+          <div class="spec-row"><strong>Category</strong><span>Augmented Reality (AR)</span></div>
+          <div class="spec-row"><strong>Platform</strong><span>Android (.apk)</span></div>
+          <div class="spec-row"><strong>Engine</strong><span>Unity 3D</span></div>
+          <div class="spec-row"><strong>Team Members</strong><span>Hari Krishnan C, Darshan Sivakumar (RIT CSE 2023–27)</span></div>
+          <div class="spec-row"><strong>Mentor</strong><span>Rajarajeswari P, AP/CSE</span></div>
+          <div class="spec-row"><strong>Event</strong><span>Trident 2k26 (06.02.2026)</span></div>
+          <div class="spec-row"><strong>Recognition</strong><span>1st Prize — ₹1,000/- Cash Reward</span></div>
+
+          <h2 style="margin-top: 24px;">How to Install</h2>
+          <ul class="feature-list">
+            <li><i class="fas fa-download"></i>Click <strong>Download Temple AR APK</strong> to open the Google Drive package.</li>
+            <li><i class="fas fa-mobile-alt"></i>Save the <code>.apk</code> installer onto your Android phone.</li>
+            <li><i class="fas fa-shield-alt"></i>Enable unknown app installation if prompted, install the app, and grant camera access for surface tracking.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="info-card">
+        <h2>Event &amp; Lab Gallery</h2>
+        <div class="detail-gallery">
+          <img src="../img/apps/temple-ar.jpg" alt="Temple AR Preview" loading="lazy" onclick="openModal(this)">
+          <img src="../pics/18/1.jpg" alt="Trident 2k26 Certificate" loading="lazy" onclick="openModal(this)">
+          <img src="../pics/18/2.jpeg" alt="Trident 2k26 Award Presentation" loading="lazy" onclick="openModal(this)">
+          <img src="../Plane Track/1.png" alt="Markerless Plane Tracking" loading="lazy" onclick="openModal(this)">
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="font-size: 1.15rem; color: var(--primary);">Explore Other RIT XR Apps</h2>
+        <div class="other-apps-grid">
+          <a href="./origami-ar.html" class="other-app-link">
+            <img src="../img/apps/origami-ar.jpg" alt="Origami AR">
+            <div>
+              <h3>Origami AR</h3>
+              <span>Marker &amp; Markerless AR • APK</span>
+            </div>
+          </a>
+          <a href="./vr-calm-court.html" class="other-app-link">
+            <img src="../img/apps/vr-calm-court.jpg" alt="VR Calm Court">
+            <div>
+              <h3>VR Calm Court</h3>
+              <span>VR Stress Reduction • APK</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 RIT XR R&amp;D Center | Ramco Institute of Technology</p>
+    </div>
+  </footer>
+</div>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <span class="modal-close">&times;</span>
+  <img id="modalImg" src="" alt="Preview">
+</div>
+
+<script>
+  function openModal(img) {
+    const modal = document.getElementById('imageModal');
+    document.getElementById('modalImg').src = img.src;
+    modal.classList.add('show');
+  }
+  function closeModal() {
+    document.getElementById('imageModal').classList.remove('show');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
