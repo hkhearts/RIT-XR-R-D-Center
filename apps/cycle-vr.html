@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CycleVR — RIT XR R&amp;D Center</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app-detail.css">
+</head>
+<body>
+<div class="site-wrapper">
+  <nav class="navbar">
+    <a href="../index.html" class="logo">
+      <i class="fas fa-vr-cardboard"></i>
+      <span>RIT XR R&amp;D</span>
+    </a>
+    <div class="nav-actions">
+      <a href="../index.html#apps" class="nav-back">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back to Apps</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="app-hero">
+    <div class="container">
+      <div class="app-hero-grid">
+        <div>
+          <div class="app-breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../index.html#apps">Apps</a>
+            <span>/</span>
+            <span>CycleVR</span>
+          </div>
+          <div><span class="app-pill">VR Game • Android APK</span></div>
+          <h1 class="app-hero-title">CycleVR</h1>
+          <p class="app-hero-summary">
+            An immersive Virtual Reality cycling game developed at RIT XR R&amp;D Center that puts players on a virtual track inside VR for interactive riding and engaging gameplay.
+          </p>
+          <div class="app-tags">
+            <span class="tech-tag">Unity</span>
+            <span class="tech-tag">Virtual Reality</span>
+            <span class="tech-tag">VR Game</span>
+            <span class="tech-tag">APK</span>
+          </div>
+          <div class="hero-cta-group">
+            <a href="https://drive.google.com/file/d/1kzLhK6zpW1gAOSc03tFvFZwiBVP3k3fv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn">
+              <i class="fas fa-bicycle"></i>
+              <span>Download CycleVR APK</span>
+            </a>
+            <a href="../index.html#apps" class="btn btn-outline">
+              <i class="fas fa-th-large"></i>
+              <span>All Apps</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-preview-card">
+          <img src="../img/apps/cycle-vr.jpg" alt="CycleVR Thumbnail" onclick="openModal(this)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <div class="container">
+      <div class="detail-grid">
+        <div class="info-card">
+          <h2>About CycleVR</h2>
+          <p>
+            CycleVR is a Virtual Reality cycling game built at the Ramco Institute of Technology XR R&amp;D Center, delivering an immersive first-person riding experience inside a 3D virtual environment.
+          </p>
+          <p>
+            Designed for interactive VR exploration and active gameplay, players experience spatial depth, track navigation, and real-time motion inside a standalone VR / Android APK build.
+          </p>
+          <h2 style="margin-top: 24px;">Key Highlights</h2>
+          <ul class="feature-list">
+            <li><i class="fas fa-check-circle"></i>First-person Virtual Reality cycling gameplay in a 3D track environment.</li>
+            <li><i class="fas fa-check-circle"></i>Interactive riding experience built with Unity 3D for VR headsets / Android VR.</li>
+            <li><i class="fas fa-check-circle"></i>Standalone APK package ready to download and sideload directly to your VR device.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>App Details</h2>
+          <div class="spec-row"><strong>App Name</strong><span>CycleVR</span></div>
+          <div class="spec-row"><strong>Category</strong><span>Virtual Reality Game (VR)</span></div>
+          <div class="spec-row"><strong>Platform</strong><span>Android / VR Headset (.apk)</span></div>
+          <div class="spec-row"><strong>Engine</strong><span>Unity 3D</span></div>
+          <div class="spec-row"><strong>Lab</strong><span>RIT XR R&amp;D Center</span></div>
+
+          <h2 style="margin-top: 24px;">How to Install</h2>
+          <ul class="feature-list">
+            <li><i class="fas fa-download"></i>Click <strong>Download CycleVR APK</strong> to open the Google Drive build.</li>
+            <li><i class="fas fa-vr-cardboard"></i>Download the <code>.apk</code> file and sideload it onto your VR headset (e.g., Meta Quest) or compatible Android VR device.</li>
+            <li><i class="fas fa-play-circle"></i>Launch from Unknown Sources / Apps library inside your headset to start riding.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-section alt">
+    <div class="container">
+      <div class="info-card">
+        <h2>Preview &amp; Lab Hardware</h2>
+        <div class="detail-gallery">
+          <img src="../img/apps/cycle-vr.jpg" alt="CycleVR Preview" loading="lazy" onclick="openModal(this)">
+          <img src="../img/quest i.jpg" alt="Meta Quest 3 VR Lab Equipment" loading="lazy" onclick="openModal(this)">
+        </div>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h2 style="font-size: 1.15rem; color: var(--primary);">Explore Other RIT XR Apps</h2>
+        <div class="other-apps-grid">
+          <a href="./origami-ar.html" class="other-app-link">
+            <img src="../img/apps/origami-ar.jpg" alt="Origami AR">
+            <div>
+              <h3>Origami AR</h3>
+              <span>Marker &amp; Markerless AR • APK</span>
+            </div>
+          </a>
+          <a href="./temple-ar.html" class="other-app-link">
+            <img src="../img/apps/temple-ar.jpg" alt="Temple AR">
+            <div>
+              <h3>Temple AR</h3>
+              <span>Marker &amp; Markerless AR • APK</span>
+            </div>
+          </a>
+          <a href="./vr-calm-court.html" class="other-app-link">
+            <img src="../img/apps/vr-calm-court.jpg" alt="VR Calm Court">
+            <div>
+              <h3>VR Calm Court</h3>
+              <span>VR Stress Reduction • APK</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 RIT XR R&amp;D Center | Ramco Institute of Technology</p>
+    </div>
+  </footer>
+</div>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <span class="modal-close">&times;</span>
+  <img id="modalImg" src="" alt="Preview">
+</div>
+
+<script>
+  function openModal(img) {
+    const modal = document.getElementById('imageModal');
+    document.getElementById('modalImg').src = img.src;
+    modal.classList.add('show');
+  }
+  function closeModal() {
+    document.getElementById('imageModal').classList.remove('show');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>

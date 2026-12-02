@@ -472,7 +472,7 @@
 
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 30px;
     }
 
@@ -1108,6 +1108,9 @@
       .project-gallery {
         grid-template-columns: repeat(2, 1fr);
       }
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 576px) {
@@ -1582,6 +1585,33 @@
               </a>
               <a href="https://drive.google.com/file/d/1p2zUImSQeO7DNtzPhbM50K9pj7BuVlq5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
                 <i class="fas fa-vr-cardboard"></i>
+                <span>Get APK</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div class="app-thumbnail">
+            <img src="./img/apps/cycle-vr.jpg" alt="CycleVR Game Thumbnail" loading="lazy" onclick="openModal(this)">
+            <span class="app-badge">VR Game • Android APK</span>
+          </div>
+          <div class="app-card-body">
+            <h3 class="app-title">CycleVR</h3>
+            <p class="app-description">Immersive Virtual Reality cycling game putting players on a 3D virtual track for interactive riding and gameplay.</p>
+            <div class="app-meta">
+              <span class="tech-tag">Unity</span>
+              <span class="tech-tag">Virtual Reality</span>
+              <span class="tech-tag">VR Game</span>
+              <span class="tech-tag">APK</span>
+            </div>
+            <div class="app-actions">
+              <a href="./apps/cycle-vr.html" class="btn btn-outline app-btn">
+                <i class="fas fa-info-circle"></i>
+                <span>View Details</span>
+              </a>
+              <a href="https://drive.google.com/file/d/1kzLhK6zpW1gAOSc03tFvFZwiBVP3k3fv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn app-btn">
+                <i class="fas fa-bicycle"></i>
                 <span>Get APK</span>
               </a>
             </div>
